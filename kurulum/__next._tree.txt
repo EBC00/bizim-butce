@@ -1,0 +1,5 @@
+:HL["/bizim-butce/_next/static/chunks/1ge-tom1yta9w.css","style"]
+:HC["/",""]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"kurulum","h":96,"c":"$Q2"}]]
+0:{"b":"dDH6HYBXmjQEDtJknRgql","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
