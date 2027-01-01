@@ -77,4 +77,5 @@ Kontroller: `npm run typecheck`, `npm run lint`.
 - Tutarlar kuruş cinsinden tam sayı, tarihler `YYYY-AA-GG` metni olarak saklanır; "bugün" İstanbul saatine göre hesaplanır.
 - Tüm veri işlemleri `src/data/` altındaki servis katmanından geçer. İleride PostgreSQL / Supabase gibi ortak bir veritabanına geçmek için yalnızca bu katman değişir; ekranlar aynı kalır.
 - Silinen kayıtlar işaretlenerek tutulur (`deletedAt`), böylece iki cihaz birleştirilirken silme de aktarılır.
+- Uygulama dosyaları ilk açılışta cihaza kaydedilir (`sw.js`); sonraki açılışlar interneti beklemez, internetsizken de kayıt girilir. Dosyayı `npm run build` içinde `scripts/postbuild.mjs` üretir. Güncelleme bir sonraki açılışta görünür.
 - Simgeler: `node scripts/make-icons.mjs` (ek paket gerektirmez).

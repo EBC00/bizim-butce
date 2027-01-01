@@ -40,3 +40,38 @@
     outline: none;
   }
 }
+
+/* Sayfa geçişi gecikirse üstte görünen çizgi; hızlı geçişlerde hiç görünmez */
+.link-pending {
+  position: fixed;
+  inset: env(safe-area-inset-top) 0 auto;
+  z-index: 50;
+  height: 3px;
+  overflow: hidden;
+  background: rgb(15 118 110 / 0.2);
+  animation: link-pending-show 0s 200ms both;
+}
+.link-pending::after {
+  content: '';
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #0f766e;
+  animation: link-pending-slide 1s ease-in-out infinite;
+}
+@keyframes link-pending-show {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+@keyframes link-pending-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}

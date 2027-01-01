@@ -16,6 +16,7 @@ import { createElement, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { useAdmin } from '@/components/admin/admin-provider';
 import { ShareSync } from '@/components/share/share-sync';
+import { LinkPending } from '@/components/ui/link-pending';
 import { Badge } from '@/components/ui/misc';
 import { Button, ButtonLink, IconButton } from '@/components/ui/button';
 import { isViewer } from '@/data/viewer-mode';
@@ -69,6 +70,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   )}
                 >
                   {item.label}
+                  <LinkPending />
                 </Link>
               );
             })}
@@ -145,6 +147,7 @@ function BottomNav({ path }: { path: string }) {
             className="flex size-12 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg shadow-slate-900/20 active:bg-slate-800"
           >
             <Plus className="size-6" aria-hidden />
+            <LinkPending />
           </Link>
         </li>
         {MENU.slice(2).map((item) => (
@@ -168,6 +171,7 @@ function BottomItem({ item, active }: { item: NavItem; active: boolean }) {
       >
         {createElement(item.icon, { className: 'size-[22px]', 'aria-hidden': true, strokeWidth: active ? 2.25 : 1.75 })}
         {item.label}
+        <LinkPending />
       </Link>
     </li>
   );

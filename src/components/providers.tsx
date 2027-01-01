@@ -1,12 +1,14 @@
 'use client';
 import type { ReactNode } from 'react';
 import { Toaster } from 'sonner';
+import { ServiceWorker } from './service-worker';
 import { AdminProvider } from './admin/admin-provider';
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <AdminProvider>
       {children}
+      <ServiceWorker />
       <Toaster
         position="top-center"
         richColors
