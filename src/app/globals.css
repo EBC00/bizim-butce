@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+
+  /* Gelir ve gider renkleri: renk körlüğüne uygun, doğrulanmış mavi-turuncu çifti.
+     "ink" tonları yazı içindir (beyaz zeminde yeterli kontrast). */
+  --color-income: #257de0;
+  --color-income-ink: #1757ac;
+  --color-income-soft: #eaf2fc;
+  --color-expense: #f47230;
+  --color-expense-ink: #b4470f;
+  --color-expense-soft: #fef0e8;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-slate-50);
+    color: var(--color-slate-900);
+  }
+
+  button,
+  [role="button"],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+
+  /* Grafiğe tıklayınca çıkan odak çerçevesini gizle (klavye odağı korunur) */
+  .recharts-wrapper :focus:not(:focus-visible),
+  .recharts-surface:focus {
+    outline: none;
+  }
+}
